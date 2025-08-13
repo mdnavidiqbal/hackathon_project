@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="/CPC/Eventt/event.css">
+    <script type="text/javascript" src="/CPC/Eventt/event.js" defer></script>
+    
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Event Management</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Event Listing Section -->
+        <section id="event-listing">
+            <h2>Upcoming Events</h2>
+            
+            <div class="event-filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="conference">Conference</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="seminar">Seminar</option>
+                            <option value="social">Social</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="date-filter">Date Range</label>
+                        <input type="date" id="date-filter">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="event-list">
+                <!-- Event cards will be dynamically inserted here -->
+            </div>
+            
+            <div class="admin-controls" id="admin-controls" style="display: none;">
+                <h3>Admin Controls</h3>
+                <div class="control-buttons">
+                    <button class="btn btn-primary" id="create-event-btn">Create New Event</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Event Detail Section (initially hidden) -->
+        <section id="event-detail" style="display: none;">
+            <button class="btn btn-primary" id="back-to-list">Back to Events</button>
+            
+            <div class="event-detail">
+                <div class="event-detail-image" id="detail-image"></div>
+                <div class="event-detail-content">
+                    <div class="event-detail-header">
+                        <h2 class="event-detail-title" id="detail-title"></h2>
+                        <div id="detail-admin-actions" style="display: none;">
+                            <button class="btn btn-warning btn-sm" id="edit-event-btn">Edit</button>
+                            <button class="btn btn-danger btn-sm" id="cancel-event-btn">Cancel</button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-detail-meta">
+                        <div class="event-date">
+                            <i class="fas fa-calendar-alt"></i> <span id="detail-date"></span>
+                        </div>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i> <span id="detail-location"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="event-detail-description" id="detail-description"></div>
+                    
+                    <div class="event-detail-footer">
+                        <div class="event-category" id="detail-category"></div>
+                        <button class="btn btn-primary" id="register-btn">Register for Event</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-controls" id="detail-admin-controls" style="display: none;">
+                <h3>Admin Controls</h3>
+                <div class="control-buttons">
+                    <button class="btn btn-warning" id="detail-edit-btn">Edit Event</button>
+                    <button class="btn btn-danger" id="detail-cancel-btn">Cancel Event</button>
+                    <button class="btn btn-primary" id="send-notification-btn">Send Notification</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Notification Settings -->
+        <div class="notification-settings">
+            <h3>Notification Preferences</h3>
+            <div class="notification-option">
+                <input type="checkbox" id="email-notifications" checked>
+                <label for="email-notifications">Receive email notifications for events</label>
+            </div>
+            <div class="notification-option">
+                <input type="checkbox" id="in-app-notifications" checked>
+                <label for="in-app-notifications">Receive in-app notifications for events</label>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create/Edit Event Modal -->
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Create New Event</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                
+                <div class="form-group">
+                    <label for="event-name">Event Name</label>
+                    <input type="text" id="event-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-date">Date & Time</label>
+                    <input type="datetime-local" id="event-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-location">Location</label>
+                    <input type="text" id="event-location" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-category">Category</label>
+                    <select id="event-category" required>
+                        <option value="conference">Conference</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="seminar">Seminar</option>
+                        <option value="social">Social</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-image">Image URL</label>
+                    <input type="url" id="event-image" placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-description">Description</label>
+                    <textarea id="event-description" required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-danger" id="cancel-form">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="save-event">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+ 
+</body>
+</html>

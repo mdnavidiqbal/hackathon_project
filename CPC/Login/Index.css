@@ -1,0 +1,335 @@
+    :root {
+      --primary-color: #4285f4;
+      --error-color: #ea4335;
+      --success-color: #34a853;
+      --warning-color: #fbbc05;
+      --dark-color: #202124;
+      --light-color: #f8f9fa;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--light-color);
+      display: flex;
+      min-height: 100vh;
+      color: var(--dark-color);
+    }
+    
+    /* Navbar Styles */
+    #sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #2E2B41;
+      color: #e8eaed;
+      transition: all 0.3s;
+    }
+    
+    #sidebar.close {
+      width: 80px;
+    }
+    
+    #sidebar.close .logo,
+    #sidebar.close span {
+      display: none;
+    }
+    
+    #sidebar.close .sub-menu {
+      display: none !important;
+    }
+    
+    #sidebar ul {
+      list-style: none;
+      padding: 20px 0;
+    }
+    
+    #sidebar li {
+      position: relative;
+    }
+    
+    #sidebar li a, #sidebar .dropdown-btn {
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      color: #e8eaed;
+      text-decoration: none;
+      gap: 15px;
+      transition: all 0.3s;
+    }
+    
+    #sidebar li a:hover, #sidebar .dropdown-btn:hover {
+      background-color: rgba(255,255,255,0.1);
+    }
+    
+    #sidebar li.active a {
+      background-color: var(--primary-color);
+    }
+    
+    #sidebar .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      flex-grow: 1;
+    }
+    
+    #toggle-btn {
+      background: none;
+      border: none;
+      color: #e8eaed;
+      cursor: pointer;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    #toggle-btn.rotate svg {
+      transform: rotate(180deg);
+    }
+    
+    #toggle-btn svg {
+      transition: transform 0.3s;
+    }
+    
+    .dropdown-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: #e8eaed;
+    }
+    
+    .dropdown-btn svg:last-child {
+      margin-left: auto;
+      transition: transform 0.3s;
+    }
+    
+    .dropdown-btn.rotate svg:last-child {
+      transform: rotate(180deg);
+    }
+    
+    .sub-menu {
+      display: none;
+      background-color: rgba(0,0,0,0.2);
+    }
+    
+    .sub-menu.show {
+      display: block;
+    }
+    
+    .sub-menu li a {
+      padding-left: 60px;
+    }
+    
+    /* Main Content Styles */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .wrapper {
+      background-color: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 420px;
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+    }
+    
+    #error-message {
+      color: var(--error-color);
+      text-align: center;
+      margin-bottom: 1rem;
+      min-height: 1.5rem;
+    }
+    
+    #success-message {
+      color: var(--success-color);
+      text-align: center;
+      margin-bottom: 1rem;
+      min-height: 1.5rem;
+    }
+    
+    form > div {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    
+    label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #777;
+    }
+    
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    button[type="submit"]:hover {
+      background-color: #3367d6;
+    }
+    
+    button[type="submit"]:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    
+    .forgot-password {
+      display: block;
+      text-align: right;
+      margin: -0.5rem 0 1.5rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+    
+    .social-login {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    
+    .social-login p {
+      position: relative;
+      margin-bottom: 1rem;
+      color: #777;
+    }
+    
+    .social-login p::before,
+    .social-login p::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background-color: #ddd;
+    }
+    
+    .social-login p::before {
+      left: 0;
+    }
+    
+    .social-login p::after {
+      right: 0;
+    }
+    
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 18px;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .social-buttons img{
+      width: 30px;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .google {
+      background-color: var(--error-color);
+    }
+    
+    .facebook {
+      background-color: #1877f2;
+    }
+    
+    .twitter {
+      background-color: #1da1f2;
+    }
+    
+    .signup-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #555;
+    }
+    
+    .signup-link a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+    
+    .account-locked {
+      color: var(--error-color);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    
+    .security-question {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .reset-options {
+      display: none;
+      margin-top: 1rem;
+    }
+    
+    .reset-options a {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .reset-options a:hover {
+      text-decoration: underline;
+    }

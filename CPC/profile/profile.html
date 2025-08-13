@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="/CPC/profile/profile.css">
+    <script type="text/javascript" src="/CPC/profile/profile.js" defer></script>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="cover-photo">
+                <button id="change-cover" class="edit-btn"><i class="fas fa-camera"></i> Change Cover</button>
+            </div>
+            <div class="profile-info">
+                <div class="profile-photo">
+                    <img src="/CPC/ab7fd00f-51fb-420e-b894-6ced6aba9b43.jpeg" alt="Profile Photo" id="profile-img">
+                    <button id="change-photo" class="edit-btn"><i class="fas fa-camera"></i></button>
+                </div>
+                <div class="profile-details">
+                    <h1 id="profile-name">Code Warriors</h1>
+                    <p id="profile-title">CPC member</p>
+                    <div class="location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="profile-location">Dhaka International University</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <button id="edit-profile" class="edit-btn main-edit"><i class="fas fa-user-edit"></i> Edit Profile</button>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-nav">
+                <ul>
+                    <li class="active" data-tab="about">About</li>
+                    <li data-tab="posts">Posts</li>
+                    <li data-tab="photos">Photos</li>
+                    <li data-tab="friends">Friends</li>
+                    <li data-tab="settings">Settings</li>
+                </ul>
+            </div>
+
+            <div class="tab-content active" id="about">
+                <h2>About Me</h2>
+                <p id="about-text">I am Muslim>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <h4>Work</h4>
+                            <p id="work-info">Student</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Education</h4>
+                            <p id="education-info">Computer Science And Engineering, Dhaka International University</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <h4>Lives In</h4>
+                            <p id="lives-in">Satarkul Dhaka</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Relationship</h4>
+                            <p id="relationship">Single</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Skills</h3>
+                <div class="skills">
+                    <div class="skill">
+                        <span>HTML/CSS</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span>JavaScript</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span>React</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span>Node.js</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="posts">
+                <h2>Recent Posts</h2>
+                <div class="post">
+                    <div class="post-header">
+                        <img src="/CPC/download.png" alt="User">
+                        <div>
+                            <h4>Rabby Hasan</h4>
+                            <small>2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Assalamualaikum</p>
+                    </div>
+                    <div class="post-actions">
+                        <button><i class="far fa-thumbs-up"></i> Like</button>
+                        <button><i class="far fa-comment"></i> Comment</button>
+                        <button><i class="fas fa-share"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="photos">
+                <h2>Photo Gallery</h2>
+                <div class="photo-grid">
+                    <img src="/CPC/download.png" alt="Photo 1">
+                    <img src="/f1d162d6-da7f-4fb6-8179-bce5ad4f55a6.jpeg" alt="Photo 2">
+                </div>
+            </div>
+
+            <div class="tab-content" id="friends">
+                <h2>Friends</h2>
+                <div class="friends-grid">
+                    <div class="friend">
+                        <img src="/CPC/ab7fd00f-51fb-420e-b894-6ced6aba9b43.jpeg" alt="Friend 1">
+                        <span>Sajed</span>
+                    </div>
+                    <div class="friend">
+                        <img src="/CPC/f1d162d6-da7f-4fb6-8179-bce5ad4f55a6.jpeg" alt="Friend 2">
+                        <span>protik</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="settings">
+                <h2>Account Settings</h2>
+                <form class="settings-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" value="Rabby Hasan">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" value="rabbyhasanrzs@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio">I am Muslim</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">New Password</label>
+                        <input type="password" id="password" placeholder="Enter new password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm new password">
+                    </div>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="edit-name">Name</label>
+                    <input type="text" id="edit-name" value="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="edit-title">Title</label>
+                    <input type="text" id="edit-title" value="Web Developer">
+                </div>
+                <div class="form-group">
+                    <label for="edit-location">Location</label>
+                    <input type="text" id="edit-location" value="San Francisco, CA">
+                </div>
+                <div class="form-group">
+                    <label for="edit-about">About</label>
+                    <textarea id="edit-about">Front-end developer with 5+ years of experience building responsive websites and web applications. Specialized in JavaScript frameworks and user interface design.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-work">Work</label>
+                    <input type="text" id="edit-work" value="Senior Developer at TechCorp">
+                </div>
+                <div class="form-group">
+                    <label for="edit-education">Education</label>
+                    <input type="text" id="edit-education" value="Computer Science, Stanford University">
+                </div>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
